@@ -1,4 +1,4 @@
-
+# Turn this into reusable function
 import os
 import requests
 import json
@@ -20,6 +20,7 @@ headers = {
 def get_purchase_order(po_number):
 
     # Step 1: Retrieve PO header
+    # what is PO header?
     po_url = f"{ODOO_URL}/json/2/purchase.order/search_read"
 
     po_payload = {
