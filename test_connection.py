@@ -28,13 +28,16 @@ headers = {
 }
 
 # Step 5: Prepare the request payload
+# Answers: "What you're requesting?"
 payload = {
     "domain": [],
     "fields": ["id", "name", "state"],
     "limit": 1
 }
 
+
 # Step 6: Send the request and check the response
+# so this step can 
 response = requests.post(
     url,
     headers=headers,
