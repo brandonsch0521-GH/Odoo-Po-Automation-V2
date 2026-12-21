@@ -8,12 +8,10 @@ load_dotenv()
 
 ODOO_URL = os.getenv("ODOO_URL")
 ODOO_API_KEY = os.getenv("ODOO_API_KEY")
+ODOO_DB = os.getenv("ODOO_DB")
 
 print(ODOO_URL)
 print(ODOO_API_KEY)
 
-x = 7
-y = 8
-z = 9
-if not all([x, y, z]):
-  print(False)
+
+# now retrieve

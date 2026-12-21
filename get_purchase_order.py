@@ -21,7 +21,7 @@ def get_purchase_order(po_number):
 
     # Step 1: Retrieve PO header
     # what is PO header?
-    po_url = f"{ODOO_URL}/json/2/purchase.order/search_read"
+    po_url = f"{ODOO_URL}/json/2/purchase.order/search_read" # request endpoint
 
     po_payload = {
         "domain": [["name", "=", po_number]],
@@ -44,7 +44,7 @@ def get_purchase_order(po_number):
         headers=headers,
         json=po_payload,
         timeout=30
-    )
+    ) # here, we return the object. Can imagine the post() returns the object lah, after calling
 
     po_response.raise_for_status()
     purchase_orders = po_response.json()

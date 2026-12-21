@@ -20,3 +20,7 @@
 - Set up the API server, and then
 - Process involves choosing the architecture. We need to set up the endpoint, to know where we send the request to
 - Use FastAPI to see the mechanisms of API
+
+### Retrieving Purchase order request.
+
+- Learn the flow of retrieving order, through object oriented

@@ -1,4 +1,6 @@
 # Step 1: Import required libraries
+
+# why it only takes record P00006 only?
 import os
 import requests
 from dotenv import load_dotenv
@@ -22,28 +24,29 @@ url = f"{ODOO_URL.rstrip('/')}/json/2/purchase.order/search_read"
 
 # Step 4: Prepare authentication headers
 headers = {
-    "Authorization": f"Bearer {ODOO_API_KEY}",
+    "Authorization": f"Bearer {ODOO_API_KEY}", # bearer, person who holds the key, bars it
     "X-Odoo-Database": ODOO_DB,
     "Content-Type": "application/json"
 }
 
 # Step 5: Prepare the request payload
 payload = {
-    "domain": [],
+    "domain": [], # this for you to add filtering conditions
     "fields": ["id", "name", "state"],
-    "limit": 1
+    "limit": 10
 }
 
 
 # Step 6: Send the request and check the response.
 # headers: the every document
-# json = payload, produces teh
+# json = payload, 
+# can I post more than one record?
 response = requests.post(
     url,
     headers=headers,
     json=payload,
-    timeout=30
-)
+    timeout=30 # give time limit
+) # these are the four arguments we paste it
 
 print("Status Code:", response.status_code)
 
