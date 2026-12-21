@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # get the info from the env file
+# what information to prove our identity of sending request?
 ODOO_URL = os.getenv("ODOO_URL")
 ODOO_DB = os.getenv("ODOO_DB")
 ODOO_API_KEY = os.getenv("ODOO_API_KEY")
@@ -16,11 +17,10 @@ if not all([ODOO_URL, ODOO_DB, ODOO_API_KEY]):
     raise ValueError("Missing Odoo credentials in .env")
 
 # Step 3: Define the API endpoint
-# This answers "where are you requesting?"
+# where do we send the request
 url = f"{ODOO_URL.rstrip('/')}/json/2/purchase.order/search_read"
 
 # Step 4: Prepare authentication headers
-# This answers: "What is the identity trying to request API?"
 headers = {
     "Authorization": f"Bearer {ODOO_API_KEY}",
     "X-Odoo-Database": ODOO_DB,
@@ -28,7 +28,6 @@ headers = {
 }
 
 # Step 5: Prepare the request payload
-# Answers: "What you're requesting?"
 payload = {
     "domain": [],
     "fields": ["id", "name", "state"],
@@ -36,8 +35,9 @@ payload = {
 }
 
 
-# Step 6: Send the request and check the response
-# so this step can 
+# Step 6: Send the request and check the response.
+# headers: the every document
+# json = payload, produces teh
 response = requests.post(
     url,
     headers=headers,
