@@ -13,23 +13,25 @@ ODOO_API_KEY = os.getenv("ODOO_API_KEY")
 headers = {
     "Authorization": f"Bearer {ODOO_API_KEY}",
     "X-Odoo-Database": ODOO_DB,
-    "Content-Type": "application/json"
+    "Content-Type": "application/json" #tells the receiver that JSON data is being sent
 }
 
 
 def get_purchase_order(po_number):
+    """ 
+    Purpose of the Function: 
 
-    # Step 1: Retrieve PO header
-    # what is PO header?
+    """
     po_url = f"{ODOO_URL}/json/2/purchase.order/search_read" # request endpoint
 
+    # dictionary type
     po_payload = {
         "domain": [["name", "=", po_number]],
         "fields": [
             "id",
             "name",
             "partner_id",
-            "company_id",
+            "company_id", 
             "state",
             "currency_id",
             "amount_total",
@@ -39,6 +41,7 @@ def get_purchase_order(po_number):
         "limit": 2
     }
 
+    # this part need revision
     po_response = requests.post(
         po_url,
         headers=headers,
@@ -55,7 +58,9 @@ def get_purchase_order(po_number):
     if len(purchase_orders) > 1:
         raise ValueError("Multiple matching Purchase Orders.")
 
+    # Dictionary type
     purchase_order = purchase_orders[0]
+
 
     # Step 2: Retrieve related line IDs
     line_ids = purchase_order["order_line"]
@@ -63,6 +68,7 @@ def get_purchase_order(po_number):
     # Step 3: Retrieve PO product lines
     line_url = f"{ODOO_URL}/json/2/purchase.order.line/search_read"
 
+    # dictionary                                        
     line_payload = {
         "domain": [["id", "in", line_ids]],
         "fields": [
@@ -78,6 +84,8 @@ def get_purchase_order(po_number):
         ]
     }
 
+
+    # Object type: requests.models.Response
     line_response = requests.post(
         line_url,
         headers=headers,
@@ -86,7 +94,15 @@ def get_purchase_order(po_number):
     )
 
     line_response.raise_for_status()
-    purchase_order_lines = line_response.json()
+    purchase_order_lines = line_response.json() # list type
+    # type testing
+    print(type(purchase_orders))
+    print(type(purchase_order))
+    print(type(purchase_order_lines))
+    print(type(line_response))
+    print(type(line_payload))
+    
+    
 
     # Step 4: Return both results
     return purchase_order, purchase_order_lines

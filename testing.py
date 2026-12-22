@@ -1,2 +1,2 @@
-import os
-import requests
+print(type(None))
+print(type([]))

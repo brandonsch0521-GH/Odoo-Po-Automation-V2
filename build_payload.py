@@ -5,7 +5,21 @@ from get_purchase_order import get_purchase_order
 
 
 # Step 2: Define the payload builder
+# purchase_order_lines
+
+
+
 def build_payload(purchase_order, purchase_order_lines):
+    """ 
+    Function purpose: 
+    - 
+
+    Input:
+    - 
+
+    Output: 
+    - 
+    """
 
     payload = {
         "po_id": purchase_order["id"],

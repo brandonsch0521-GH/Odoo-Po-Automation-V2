@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 126fc533-06d4-4265-9799-e8c9983f3772
+
+localResources:
+  collections:
+    - ../Odoo-Connection.postman_collection.json

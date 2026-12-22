@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Odoo connection practice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Read up to 10 purchase orders",
+      "request": {
+        "method": "POST",
+        "url": "{{ODOO_URL}}/json/2/purchase.order/search_read",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{ODOO_API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Odoo-Database",
+            "value": "{{ODOO_DB}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domain\": [],\n  \"fields\": [\n    \"id\",\n    \"name\",\n    \"state\"\n  ],\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

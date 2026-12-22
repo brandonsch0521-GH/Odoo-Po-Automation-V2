@@ -24,7 +24,7 @@ url = f"{ODOO_URL.rstrip('/')}/json/2/purchase.order/search_read"
 
 # Step 4: Prepare authentication headers
 headers = {
-    "Authorization": f"Bearer {ODOO_API_KEY}", # bearer, person who holds the key, bars it
+    "Authorization": f"Bearer {ODOO_API_KEY}", # bearer, person who holds the key, 
     "X-Odoo-Database": ODOO_DB,
     "Content-Type": "application/json"
 }
@@ -40,7 +40,6 @@ payload = {
 # Step 6: Send the request and check the response.
 # headers: the every document
 # json = payload, 
-# can I post more than one record?
 response = requests.post(
     url,
     headers=headers,
