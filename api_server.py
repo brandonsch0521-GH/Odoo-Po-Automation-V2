@@ -1,7 +1,7 @@
 
 # Step 1: Import required libraries and modules
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, AliasChoices
 import requests
 from get_purchase_order import get_purchase_order
 from build_payload import build_payload
@@ -24,7 +24,9 @@ app = FastAPI(
 
 # Step 3: Define the expected request structure
 class PORequest(BaseModel):
-    po_number: str
+    po_number: str = Field(
+        validation_alias=AliasChoices("po_number", "name")
+    )
 
 
 # Step 4: Define the root endpoint
