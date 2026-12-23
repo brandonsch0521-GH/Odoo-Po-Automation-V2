@@ -1,12 +1,12 @@
 
 # Step 1: Import required libraries and modules
-from validate_po import ensure_po_is_ready_for_billing
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import requests
 from get_purchase_order import get_purchase_order
 from build_payload import build_payload
-
+from validate_po import ensure_po_is_ready_for_billing
+from create_vendor_bill import create_vendor_bill
 
 # Step 2: Create the FastAPI application
 app = FastAPI(
@@ -37,23 +37,29 @@ def health_check():
 
 
 # Step 6: Define the POST endpoint
+
 @app.post("/process-po")
 def process_po(request: PORequest):
 
     try:
-        # Retrieve PO information from Odoo
+        # Step 1: Retrieve purchase order
         po, lines = get_purchase_order(request.po_number)
 
+        # Step 2: Validate purchase order
         ensure_po_is_ready_for_billing(po, lines)
 
-        # Construct the unified payload
+        # Step 3: Construct unified payload
         payload = build_payload(po, lines)
 
-        # Return the processed information
+        # Step 4: Generate vendor bill (trigger the vendor bill generation)
+        bill_result = create_vendor_bill(payload)
+
+        # Step 5: Return automation result
         return {
             "status": "success",
-            "message": "Purchase Order retrieved successfully",
-            "data": payload
+            "message": "Vendor Bill generation request completed",
+            "po_number": payload["po_number"],
+            "bill_result": bill_result
         }
 
     except ValueError as e:
@@ -62,9 +68,8 @@ def process_po(request: PORequest):
             detail=str(e)
         )
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as e:
         raise HTTPException(
             status_code=502,
             detail="Failed to communicate with Odoo"
         )
-
