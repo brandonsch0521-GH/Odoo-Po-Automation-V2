@@ -1,5 +1,6 @@
 
 # Step 1: Import required libraries and modules
+from validate_po import ensure_po_is_ready_for_billing
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import requests
@@ -43,6 +44,8 @@ def process_po(request: PORequest):
         # Retrieve PO information from Odoo
         po, lines = get_purchase_order(request.po_number)
 
+        ensure_po_is_ready_for_billing(po, lines)
+
         # Construct the unified payload
         payload = build_payload(po, lines)
 
@@ -64,3 +67,4 @@ def process_po(request: PORequest):
             status_code=502,
             detail="Failed to communicate with Odoo"
         )
+
