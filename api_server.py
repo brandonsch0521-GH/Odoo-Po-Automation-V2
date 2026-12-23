@@ -7,6 +7,13 @@ from get_purchase_order import get_purchase_order
 from build_payload import build_payload
 from validate_po import ensure_po_is_ready_for_billing
 from create_vendor_bill import create_vendor_bill
+import os
+import secrets
+from dotenv import load_dotenv
+
+load_dotenv()
+
+WEBHOOK_SECRET = os.environ["WEBHOOK_SECRET"]
 
 # Step 2: Create the FastAPI application
 app = FastAPI(
@@ -39,7 +46,13 @@ def health_check():
 # Step 6: Define the POST endpoint
 
 @app.post("/process-po")
-def process_po(request: PORequest):
+def process_po(request: PORequest, token: str = ""):
+    # to check if the secret token matches?
+    if not secrets.compare_digest(token, WEBHOOK_SECRET):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized request"
+        )
 
     try:
         # Step 1: Retrieve purchase order
